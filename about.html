@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Wander With Suzy</title>
+<meta name="description" content="Meet Suzy, a Lisbon-based travel blogger sharing stories from every corner of the world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --coral: #FF6B6B;
+    --coral-dark: #E85353;
+    --forest: #2D6A4F;
+    --ink: #1f2a24;
+    --muted: #5d6b63;
+    --line: rgba(45, 106, 79, .18);
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --nav-h: 64px;
+    --pad: clamp(20px, 5vw, 56px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+  /* Fixed navigation (same as other pages) */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 1000;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--pad);
+    background: rgba(255, 248, 240, .92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--forest);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--coral); }
+  .nav ul { display: flex; gap: clamp(16px, 4vw, 36px); margin: 0; padding: 0; list-style: none; }
+  .nav ul a {
+    position: relative;
+    display: inline-block;
+    padding: 6px 0;
+    font-size: .95rem;
+    font-weight: 500;
+    color: var(--forest);
+    text-decoration: none;
+  }
+  .nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 2px;
+    height: 2px;
+    background: var(--coral);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+  }
+  .nav ul a:hover::after, .nav ul a[aria-current="page"]::after { transform: scaleX(1); }
+
+  /* Hero */
+  .hero {
+    padding: calc(var(--nav-h) + clamp(40px, 7vw, 80px)) var(--pad) clamp(40px, 6vw, 72px);
+    text-align: center;
+    background:
+      radial-gradient(circle at 12% 20%, rgba(255, 107, 107, .16), transparent 42%),
+      radial-gradient(circle at 88% 80%, rgba(45, 106, 79, .14), transparent 45%),
+      var(--cream);
+  }
+  .avatar {
+    width: clamp(150px, 26vw, 200px);
+    aspect-ratio: 1;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #fff;
+    box-shadow: 0 0 0 3px var(--coral), 0 16px 36px rgba(45, 106, 79, .22);
+    background: #cfe0d6;
+  }
+  .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 14px;
+    border: 1px solid var(--coral);
+    border-radius: 999px;
+    color: var(--coral-dark);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: clamp(3rem, 1.6rem + 6vw, 5.5rem);
+    line-height: 1;
+    color: var(--forest);
+  }
+  .hero .sub {
+    margin: 14px 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1rem + .6vw, 1.4rem);
+  }
+
+  /* Sections */
+  .section { max-width: 1100px; margin: 0 auto; padding: clamp(40px, 7vw, 80px) var(--pad); }
+  .section h2 {
+    margin: 0 0 24px;
+    text-align: center;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
+    line-height: 1.1;
+    color: var(--forest);
+  }
+
+  /* Bio */
+  .bio { max-width: 680px; margin: 0 auto; }
+  .bio p { margin: 0; font-size: 1.08rem; color: var(--ink); }
+  .bio p + p { margin-top: 1.3em; }
+  .bio p:first-child::first-letter {
+    float: left;
+    margin: .05em .1em 0 0;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 3.4em;
+    line-height: .85;
+    color: var(--coral);
+  }
+
+  /* Travel stats */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2.5vw, 28px); }
+  .stat {
+    padding: clamp(24px, 4vw, 40px) 12px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .stat:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(45, 106, 79, .16); }
+  .stat .num {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 1.1;
+    color: var(--coral);
+    white-space: nowrap;
+  }
+  .stat .label {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--forest);
+  }
+
+  /* Newsletter */
+  .join { background: rgba(45, 106, 79, .07); border-top: 1px solid var(--line); }
+  .join-inner { position: relative; max-width: 640px; margin: 0 auto; padding: clamp(48px, 8vw, 88px) var(--pad); text-align: center; }
+  .join h2 {
+    margin: 0 0 12px;
+    text-align: center;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
+    line-height: 1.1;
+    color: var(--forest);
+  }
+  .join .lede { margin: 0 0 26px; color: var(--muted); }
+  .join form { display: flex; gap: 10px; }
+  .join input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 20px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font: 400 1rem var(--sans);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .join input[type="email"]::placeholder { color: #8a968f; }
+  .join input[type="email"]:focus { outline: none; border-color: var(--forest); box-shadow: 0 0 0 3px rgba(45, 106, 79, .18); }
+  .join input[aria-invalid="true"] { border-color: var(--coral-dark); }
+  .join button {
+    padding: 14px 28px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--coral);
+    color: #fff;
+    font: 700 1rem var(--sans);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 107, 107, .32);
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .join button:hover { background: var(--coral-dark); transform: translateY(-2px); box-shadow: 0 12px 24px rgba(255, 107, 107, .4); }
+  .join .error { min-height: 1.4em; margin: 10px 0 0; color: var(--coral-dark); font-size: .9rem; }
+  .join form.is-hidden { display: none; }
+  .success {
+    display: none;
+    margin: 0;
+    padding: 22px 24px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1.5px solid var(--forest);
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.2rem, 1.05rem + .8vw, 1.6rem);
+    color: var(--forest);
+  }
+  .success:focus { outline: none; }   /* focus moves here for screen readers; it is not interactive */
+  /* Fades in with a gentle bounce */
+  .success.is-shown { display: block; animation: pop-bounce .75s cubic-bezier(.22, .61, .36, 1) both; }
+  @keyframes pop-bounce {
+    0%   { opacity: 0; transform: translateY(16px) scale(.9); }
+    50%  { opacity: 1; transform: translateY(-6px) scale(1.04); }
+    72%  { transform: translateY(2px) scale(.99); }
+    88%  { transform: translateY(-1px) scale(1.005); }
+    100% { opacity: 1; transform: none; }
+  }
+  /* Confetti dots burst from the Subscribe button */
+  .confetti-dot { position: absolute; z-index: 5; border-radius: 50%; pointer-events: none; will-change: transform, opacity; }
+
+
+  @media (max-width: 800px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    /* 48px numbers need more room than a 2-column grid gives on small phones */
+    .stats { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    :root { --nav-h: 56px; }
+    .brand { font-size: 1rem; }
+    .join form { flex-direction: column; }
+    .join button { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .stat, .join button, .nav ul a::after { transition: none; }
+    .stat:hover, .join button:hover { transform: none; }
+    .success.is-shown { animation: none; }
+    .confetti-dot { display: none; }
+  }
+</style>
+<link rel="stylesheet" href="footer.css">
+<script src="reveal.js"></script>
+</head>
+<body id="top">
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html">Wander<span>.</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="about.html" aria-current="page">About</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="avatar">
+    <img src="https://picsum.photos/seed/suzy-portrait/400/400" width="400" height="400" alt="Portrait of Suzy (placeholder)">
+  </div>
+  <span class="eyebrow">Your Guide</span>
+  <h1>Suzy</h1>
+  <p class="sub">Lisbon-based wanderer, storyteller, snack hunter.</p>
+</header>
+
+<main>
+  <section class="section" aria-labelledby="bio-title">
+    <h2 id="bio-title">Hello, I'm Suzy</h2>
+    <div class="bio">
+      <!-- Placeholder bio: replace with Suzy's own words -->
+      <p>I'm a travel blogger who calls Lisbon home, a city of tiled facades, crooked trams and sunsets that make everyone stop talking. I traded a desk job for a one-way ticket a couple of years ago, and I've been chasing good stories and better snacks ever since.</p>
+      <p>On this blog you'll find honest guides, food-first itineraries and the occasional wrong turn that became the best part of the trip. I believe the best way to know a place is to eat what locals eat, get a little lost, and talk to whoever's sitting next to you. Pull up a chair and wander with me.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stats-title">
+    <h2 id="stats-title">Travel Stats</h2>
+    <div class="stats">
+      <div class="stat"><span class="num">8</span><span class="label">Countries</span></div>
+      <div class="stat"><span class="num">47,000</span><span class="label">km</span></div>
+      <div class="stat"><span class="num">2</span><span class="label">Years</span></div>
+      <div class="stat"><span class="num">156</span><span class="label">Posts</span></div>
+    </div>
+  </section>
+
+  <section class="join" aria-labelledby="join-title">
+    <div class="join-inner">
+      <h2 id="join-title">Join the Journey</h2>
+      <p class="lede">One email a month: new stories, hidden gems and the occasional recipe. No spam, ever.</p>
+
+      <form id="newsletter" novalidate>
+        <label class="sr-only" for="email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="error" id="error" role="alert"></p>
+
+      <p class="success" id="success" role="status" tabindex="-1">🎉 You're in! Check your inbox for adventures.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="copy">&copy; 2025 Wander With Suzy</p>
+
+    <ul class="social" aria-label="Suzy on social media">
+      <!-- Replace each href with Suzy's real profile URL -->
+      <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Suzy on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="stroke"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+      </a></li>
+      <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Suzy on YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="stroke"><rect x="2" y="5" width="20" height="14" rx="4.5"/></g><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg>
+      </a></li>
+      <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Suzy on X (Twitter)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a></li>
+    </ul>
+
+    <a class="to-top-link" href="#top">
+      Back to top
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('newsletter');
+  var input = document.getElementById('email');
+  var error = document.getElementById('error');
+  var success = document.getElementById('success');
+  var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = input.value.trim();
+    if (!valid.test(value)) {
+      input.setAttribute('aria-invalid', 'true');
+      error.textContent = 'Please enter a valid email address.';
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    error.textContent = '';
+    // Demo only: no request is sent. Connect this to your email service here.
+    var origin = buttonOrigin();        // measure before the form disappears
+    form.classList.add('is-hidden');
+    success.classList.add('is-shown');
+    success.focus({ preventScroll: true });
+    burst(origin);
+  });
+
+  // Centre of the Subscribe button, relative to .join-inner
+  function buttonOrigin() {
+    var box = form.closest('.join-inner');
+    var b = form.querySelector('button').getBoundingClientRect();
+    var r = box.getBoundingClientRect();
+    return { box: box, x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2 };
+  }
+
+  // 6 small coral / forest-green dots pop out and fall away
+  function burst(o) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !o.box.animate) return;
+    var colors = ['#FF6B6B', '#2D6A4F', '#FF6B6B', '#2D6A4F', '#FF6B6B', '#2D6A4F'];
+    for (var i = 0; i < 6; i++) {
+      var dot = document.createElement('span');
+      var size = 7 + Math.round(Math.random() * 4);          // 7-11px
+      dot.className = 'confetti-dot';
+      dot.style.width = dot.style.height = size + 'px';
+      dot.style.background = colors[i];
+      dot.style.left = (o.x - size / 2) + 'px';
+      dot.style.top = (o.y - size / 2) + 'px';
+      o.box.appendChild(dot);
+
+      // fan the dots upward (-160deg .. -20deg), with a little jitter
+      var angle = (-160 + i * (140 / 5) + (Math.random() * 16 - 8)) * Math.PI / 180;
+      var dist = 60 + Math.random() * 50;
+      var dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist;
+      var anim = dot.animate([
+        { transform: 'translate(0, 0) scale(.3)', opacity: 1 },
+        { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(1)', opacity: 1, offset: .55 },
+        { transform: 'translate(' + (dx * 1.15) + 'px, ' + (dy + 46) + 'px) scale(.8)', opacity: 0 }
+      ], { duration: 900 + Math.random() * 200, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+      anim.onfinish = (function (d) { return function () { d.remove(); }; })(dot);
+    }
+  }
+
+  input.addEventListener('input', function () {
+    input.removeAttribute('aria-invalid');
+    error.textContent = '';
+  });
+})();
+</script>
+</body>
+</html>

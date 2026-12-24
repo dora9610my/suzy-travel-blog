@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — Wander With Suzy</title>
+<meta name="description" content="Travel stories, food notes and wrong turns from every corner of the world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --coral: #FF6B6B;
+    --coral-dark: #E85353;
+    --forest: #2D6A4F;
+    --ink: #1f2a24;
+    --muted: #5d6b63;
+    --line: rgba(45, 106, 79, .18);
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --nav-h: 64px;
+    --pad: clamp(20px, 5vw, 56px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+  /* Fixed navigation (same as home page) */
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 1000;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--pad);
+    background: rgba(255, 248, 240, .92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--forest);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand span { color: var(--coral); }
+  .nav ul { display: flex; gap: clamp(16px, 4vw, 36px); margin: 0; padding: 0; list-style: none; }
+  .nav ul a {
+    position: relative;
+    display: inline-block;
+    padding: 6px 0;
+    font-size: .95rem;
+    font-weight: 500;
+    color: var(--forest);
+    text-decoration: none;
+  }
+  .nav ul a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 2px;
+    height: 2px;
+    background: var(--coral);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s ease;
+  }
+  .nav ul a:hover::after, .nav ul a[aria-current="page"]::after { transform: scaleX(1); }
+
+  /* Page header */
+  .page-head {
+    padding: calc(var(--nav-h) + clamp(40px, 7vw, 80px)) var(--pad) clamp(28px, 5vw, 48px);
+    text-align: center;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255, 107, 107, .14), transparent 42%),
+      radial-gradient(circle at 90% 80%, rgba(45, 106, 79, .12), transparent 45%),
+      var(--cream);
+  }
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 6px 14px;
+    border: 1px solid var(--coral);
+    border-radius: 999px;
+    color: var(--coral-dark);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .page-head h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem);
+    line-height: 1.1;
+    color: var(--forest);
+  }
+  .page-head p { margin: 10px auto 0; max-width: 52ch; color: var(--muted); }
+
+  /* Post grid: 2 columns on desktop, 1 on mobile */
+  .posts {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(16px, 3vw, 32px) var(--pad) clamp(56px, 9vw, 104px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3.5vw, 40px);
+  }
+  .post {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(45, 106, 79, .06);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .post:hover, .post:focus-within {
+    transform: scale(1.02);
+    box-shadow: 0 22px 48px rgba(45, 106, 79, .28), 0 6px 14px rgba(45, 106, 79, .14);
+  }
+  .thumb { display: block; overflow: hidden; background: #cfe0d6; }   /* clips the zoomed image */
+  .thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform .3s ease;
+  }
+  .post:hover .thumb img, .post:focus-within .thumb img { transform: scale(1.05); }
+  .post .body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 26px; }
+  .post time {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--coral-dark);
+  }
+  .post h2 { margin: 8px 0 10px; font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; color: var(--forest); }
+  .post p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: .96rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  .more {
+    margin-top: auto;
+    align-self: flex-start;
+    color: var(--coral);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .more:hover { color: var(--coral-dark); text-decoration: underline; }
+
+
+  @media (max-width: 700px) {
+    :root { --nav-h: 56px; }
+    .brand { font-size: 1rem; }
+    .posts { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .post, .thumb img, .nav ul a::after { transition: none; }
+    .post:hover, .post:focus-within, .post:hover .thumb img, .post:focus-within .thumb img { transform: none; }
+  }
+</style>
+<link rel="stylesheet" href="footer.css">
+<script src="reveal.js"></script>
+</head>
+<body id="top">
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html">Wander<span>.</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="blog.html" aria-current="page">Blog</a></li>
+    <li><a href="index.html#about">About</a></li>
+  </ul>
+</nav>
+
+<header class="page-head">
+  <span class="eyebrow">The Journal</span>
+  <h1>Stories From the Road</h1>
+  <p>Notes, recipes and wrong turns that turned out right.</p>
+</header>
+
+<main>
+  <div class="posts">
+
+    <article class="post">
+      <a class="thumb" href="#" tabindex="-1" aria-hidden="true"><img src="https://picsum.photos/seed/suzy-post-lisbon/800/450" width="800" height="450" alt="" loading="lazy"></a>
+      <div class="body">
+        <time datetime="2026-12-12">December 12, 2026</time>
+        <h2>Chasing Golden Hour Across Lisbon's Seven Hills</h2>
+        <p>The best sunsets in the city hide behind tram tracks and tiled staircases. Here's my route, pastéis de nata stops included, and the one viewpoint I never share.</p>
+        <a class="more" href="#">Read More</a>
+      </div>
+    </article>
+
+    <article class="post">
+      <a class="thumb" href="#" tabindex="-1" aria-hidden="true"><img src="https://picsum.photos/seed/suzy-post-bangkok/800/450" width="800" height="450" alt="" loading="lazy"></a>
+      <div class="body">
+        <time datetime="2026-11-28">November 28, 2026</time>
+        <h2>Eating My Way Down One Bangkok Street</h2>
+        <p>Twelve stalls, one very long evening, and the pad kra pao I still think about every single day. Bring cash, an appetite and a very patient stomach.</p>
+        <a class="more" href="#">Read More</a>
+      </div>
+    </article>
+
+    <article class="post">
+      <a class="thumb" href="#" tabindex="-1" aria-hidden="true"><img src="https://picsum.photos/seed/suzy-post-marrakech/800/450" width="800" height="450" alt="" loading="lazy"></a>
+      <div class="body">
+        <time datetime="2026-11-09">November 9, 2026</time>
+        <h2>Getting Happily Lost in the Marrakech Souks</h2>
+        <p>A beginner's guide to haggling, mint tea diplomacy, and finding your way back to the riad before dark. Spoiler: you will get lost, and that's the point.</p>
+        <a class="more" href="#">Read More</a>
+      </div>
+    </article>
+
+    <article class="post">
+      <a class="thumb" href="#" tabindex="-1" aria-hidden="true"><img src="https://picsum.photos/seed/suzy-post-tokyo/800/450" width="800" height="450" alt="" loading="lazy"></a>
+      <div class="body">
+        <time datetime="2026-10-22">October 22, 2026</time>
+        <h2>Tokyo in Seventy-Two Hours: Calm Inside the Chaos</h2>
+        <p>Quiet shrines tucked between neon towers, the best convenience-store breakfast on earth, and how to ride the Yamanote line like a local without panicking.</p>
+        <a class="more" href="#">Read More</a>
+      </div>
+    </article>
+
+    <article class="post">
+      <a class="thumb" href="#" tabindex="-1" aria-hidden="true"><img src="https://picsum.photos/seed/suzy-post-amalfi/800/450" width="800" height="450" alt="" loading="lazy"></a>
+      <div class="body">
+        <time datetime="2026-09-30">September 30, 2026</time>
+        <h2>Driving the Amalfi Coast With Sweaty Palms</h2>
+        <p>Hairpin turns, lemon groves and a Fiat that was far too wide for the road. Every white-knuckle minute was worth it, and here's how to do it without the stress.</p>
+        <a class="more" href="#">Read More</a>
+      </div>
+    </article>
+
+    <article class="post">
+      <a class="thumb" href="#" tabindex="-1" aria-hidden="true"><img src="https://picsum.photos/seed/suzy-post-hanoi/800/450" width="800" height="450" alt="" loading="lazy"></a>
+      <div class="body">
+        <time datetime="2026-09-14">September 14, 2026</time>
+        <h2>A Bowl of Pho, a Plastic Stool, and the Old Quarter</h2>
+        <p>Breakfast at 6 a.m. beside a thousand motorbikes taught me more about Hanoi than any museum could. These are the stalls worth setting an alarm for.</p>
+        <a class="more" href="#">Read More</a>
+      </div>
+    </article>
+
+    <article class="post">
+      <a class="thumb" href="#" tabindex="-1" aria-hidden="true"><img src="https://picsum.photos/seed/suzy-post-santorini/800/450" width="800" height="450" alt="" loading="lazy"></a>
+      <div class="body">
+        <time datetime="2026-08-25">August 25, 2026</time>
+        <h2>Santorini Without the Crowds (Yes, It's Possible)</h2>
+        <p>Skip the Oia sunset scrum. I found quieter caldera views, a family-run taverna and a sunrise hike that made the whole island feel like it belonged to me.</p>
+        <a class="more" href="#">Read More</a>
+      </div>
+    </article>
+
+    <article class="post">
+      <a class="thumb" href="#" tabindex="-1" aria-hidden="true"><img src="https://picsum.photos/seed/suzy-post-bali/800/450" width="800" height="450" alt="" loading="lazy"></a>
+      <div class="body">
+        <time datetime="2026-08-03">August 3, 2026</time>
+        <h2>Dawn in the Rice Terraces, Evenings in the Surf</h2>
+        <p>Bali is two islands at once: the misty, incense-scented highlands at sunrise and the golden, salty coast by sunset. Here's how I split my days between them.</p>
+        <a class="more" href="#">Read More</a>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="copy">&copy; 2025 Wander With Suzy</p>
+
+    <ul class="social" aria-label="Suzy on social media">
+      <!-- Replace each href with Suzy's real profile URL -->
+      <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Suzy on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="stroke"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+      </a></li>
+      <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Suzy on YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="stroke"><rect x="2" y="5" width="20" height="14" rx="4.5"/></g><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg>
+      </a></li>
+      <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="Suzy on X (Twitter)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a></li>
+    </ul>
+
+    <a class="to-top-link" href="#top">
+      Back to top
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
